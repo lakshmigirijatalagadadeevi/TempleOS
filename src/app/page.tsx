@@ -6,7 +6,7 @@ export default function HomePage() {
       <nav className="px-8 py-5 flex justify-between items-center border-b border-brand-100">
         <span className="font-display text-lg font-medium text-stone-800 tracking-wide">Sevadesk</span>
         <a
-          href="mailto:hello@templeos.org"
+          href="mailto:hello@sevadesk.org"
           className="text-sm text-brand-600 hover:text-brand-800 font-medium transition-colors"
         >
           Get early access →
@@ -33,7 +33,7 @@ export default function HomePage() {
         </p>
 
         <a
-          href="mailto:hello@templeos.org"
+          href="mailto:hello@sevadesk.org"
           className="inline-block bg-brand-400 hover:bg-brand-600 text-white px-8 py-3.5 rounded-lg text-sm font-medium transition-colors shadow-sm"
         >
           Get early access

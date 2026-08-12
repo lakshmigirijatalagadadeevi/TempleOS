@@ -17,8 +17,8 @@ Open source · Free to start · Built with Next.js, Prisma, Supabase, and Stripe
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/lakshmigirijatalagadadeevi/sevadesk
-cd sevadesk
+git clone https://github.com/lakshmigirijatalagadadeevi/Sevadesk
+cd Sevadesk
 npm install
 ```
 
