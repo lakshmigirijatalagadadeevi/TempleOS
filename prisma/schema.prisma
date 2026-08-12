@@ -1,0 +1,215 @@
+// TempleOS — Prisma Schema (MVP)
+// Stack: Next.js + Prisma + Supabase (Postgres) + Stripe
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// MULTI-TENANT FOUNDATION
+// ─────────────────────────────────────────────
+
+model Temple {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  logoUrl         String?
+  address         String?
+  phone           String?
+  email           String?
+  stripeAccountId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  sevas           Seva[]
+  events          Event[]
+  donations       Donation[]
+  categories      DonationCategory[]
+  admins          Admin[]
+  content         TempleContent?
+}
+
+model TempleContent {
+  id                 String   @id @default(cuid())
+  templeId           String   @unique
+  temple             Temple   @relation(fields: [templeId], references: [id])
+
+  tagline            String?
+  aboutText          String?
+  heroImageUrl       String?
+
+  weekdayHours       String?
+  weekendHours       String?
+  festivalNote       String?
+
+  contactPhone       String?
+  contactEmail       String?
+  contactAddress     String?
+
+  announcementText   String?
+  announcementActive Boolean  @default(false)
+
+  updatedAt          DateTime @updatedAt
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  templeId     String
+  temple       Temple   @relation(fields: [templeId], references: [id])
+  email        String   @unique
+  name         String?
+  passwordHash String?
+  createdAt    DateTime @default(now())
+}
+
+// ─────────────────────────────────────────────
+// SEVA / POOJA BOOKING
+// ─────────────────────────────────────────────
+
+model Seva {
+  id          String   @id @default(cuid())
+  templeId    String
+  temple      Temple   @relation(fields: [templeId], references: [id])
+  name        String
+  description String?
+  durationMin Int
+  price       Int
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  slots       SevaSlot[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SevaSlot {
+  id        String   @id @default(cuid())
+  sevaId    String
+  seva      Seva     @relation(fields: [sevaId], references: [id])
+  date      DateTime
+  startTime String
+  endTime   String
+  capacity  Int      @default(1)
+  bookings  SevaBooking[]
+  createdAt DateTime @default(now())
+
+  @@unique([sevaId, date, startTime])
+}
+
+model SevaBooking {
+  id               String        @id @default(cuid())
+  slotId           String
+  slot             SevaSlot      @relation(fields: [slotId], references: [id])
+  devoteeName      String
+  email            String
+  phone            String?
+  gotra            String?
+  nakshatra        String?
+  additionalNames  String?
+  stripePaymentIntentId String?  @unique
+  amountPaid       Int
+  status           BookingStatus @default(PENDING)
+  confirmationCode String        @unique @default(cuid())
+  receiptSent      Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  REFUNDED
+}
+
+// ─────────────────────────────────────────────
+// DONATIONS
+// ─────────────────────────────────────────────
+
+model DonationCategory {
+  id        String     @id @default(cuid())
+  templeId  String
+  temple    Temple     @relation(fields: [templeId], references: [id])
+  name      String
+  isActive  Boolean    @default(true)
+  sortOrder Int        @default(0)
+  donations Donation[]
+
+  @@unique([templeId, name])
+}
+
+model Donation {
+  id                    String         @id @default(cuid())
+  templeId              String
+  temple                Temple         @relation(fields: [templeId], references: [id])
+  categoryId            String?
+  category              DonationCategory? @relation(fields: [categoryId], references: [id])
+  amount                Int
+  isRecurring           Boolean        @default(false)
+  stripeSubscriptionId  String?
+  donorName             String
+  email                 String
+  phone                 String?
+  address               String?
+  stripePaymentIntentId String?        @unique
+  status                DonationStatus @default(PENDING)
+  receiptSent           Boolean        @default(false)
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+}
+
+enum DonationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+// ─────────────────────────────────────────────
+// EVENTS
+// ─────────────────────────────────────────────
+
+model Event {
+  id                     String   @id @default(cuid())
+  templeId               String
+  temple                 Temple   @relation(fields: [templeId], references: [id])
+  title                  String
+  description            String?
+  imageUrl               String?
+  startDate              DateTime
+  endDate                DateTime?
+  location               String?
+  isRegistrationRequired Boolean  @default(false)
+  isPaid                 Boolean  @default(false)
+  price                  Int?
+  capacity               Int?
+  isPublished            Boolean  @default(false)
+  registrations          EventRegistration[]
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model EventRegistration {
+  id                    String             @id @default(cuid())
+  eventId               String
+  event                 Event              @relation(fields: [eventId], references: [id])
+  name                  String
+  email                 String
+  phone                 String?
+  numAttendees          Int                @default(1)
+  stripePaymentIntentId String?            @unique
+  amountPaid            Int?
+  status                RegistrationStatus @default(CONFIRMED)
+  createdAt             DateTime           @default(now())
+}
+
+enum RegistrationStatus {
+  CONFIRMED
+  CANCELLED
+  WAITLISTED
+}
