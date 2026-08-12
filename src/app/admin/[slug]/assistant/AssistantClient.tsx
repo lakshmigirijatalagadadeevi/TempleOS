@@ -65,7 +65,7 @@ function Flyer({ data, templeName, onClose }: { data: FlyerData; templeName: str
             </div>
             ${data.description ? `<div class="desc">${data.description}</div>` : ''}
             <div class="badge">All devotees welcome</div>
-            <div class="footer">Powered by TempleOS</div>
+            <div class="footer">Powered by Sevadesk</div>
           </div>
         </div>
         <script>window.onload = () => { window.print() }</script>

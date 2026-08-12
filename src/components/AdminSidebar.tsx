@@ -23,7 +23,7 @@ export default function AdminSidebar({ slug, templeName }: Props) {
     <aside className="w-52 shrink-0 bg-white border-r border-stone-100 flex flex-col min-h-screen sticky top-0">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-stone-100">
-        <p className="text-sm font-semibold text-stone-900">TempleOS</p>
+        <p className="text-sm font-semibold text-stone-900">Sevadesk</p>
         <p className="text-xs text-stone-400 mt-0.5 truncate">{templeName}</p>
       </div>
 

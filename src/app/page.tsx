@@ -4,7 +4,7 @@ export default function HomePage() {
 
       {/* Nav */}
       <nav className="px-8 py-5 flex justify-between items-center border-b border-brand-100">
-        <span className="font-display text-lg font-medium text-stone-800 tracking-wide">TempleOS</span>
+        <span className="font-display text-lg font-medium text-stone-800 tracking-wide">Sevadesk</span>
         <a
           href="mailto:hello@templeos.org"
           className="text-sm text-brand-600 hover:text-brand-800 font-medium transition-colors"
@@ -56,7 +56,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="px-8 py-5 border-t border-brand-100 text-xs text-stone-400 text-center">
-        © {new Date().getFullYear()} TempleOS · MIT License
+        © {new Date().getFullYear()} Sevadesk · MIT License
       </footer>
 
     </main>

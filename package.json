@@ -1,7 +1,13 @@
 {
-  "name": "templeos",
+  "name": "sevadesk",
   "version": "0.1.0",
   "private": false,
+  "description": "Open-source, multi-tenant management software for Devalayas (Hindu temples): seva bookings, online donations, events, and an admin dashboard.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lakshmigirijatalagadadeevi/sevadesk.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

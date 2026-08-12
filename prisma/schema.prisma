@@ -1,4 +1,4 @@
-// TempleOS — Prisma Schema (MVP)
+// Sevadesk — Prisma Schema (MVP)
 // Stack: Next.js + Prisma + Supabase (Postgres) + Stripe
 
 generator client {

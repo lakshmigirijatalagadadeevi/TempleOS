@@ -240,7 +240,7 @@ export default async function TemplePage({ params }: Props) {
       <footer className="border-t border-brand-100 bg-white mt-4">
         <div className="px-6 py-4 flex justify-between items-center text-xs text-stone-400 flex-wrap gap-2">
           <span>© {new Date().getFullYear()} {temple.name}</span>
-          <span className="text-brand-400">Powered by TempleOS</span>
+          <span className="text-brand-400">Powered by Sevadesk</span>
         </div>
       </footer>
 

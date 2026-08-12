@@ -14,8 +14,8 @@ const cormorant = Cormorant_Garamond({
 })
 
 export const metadata: Metadata = {
-  title: 'TempleOS',
-  description: 'Simple temple management — donations, sevas, and events.',
+  title: 'Sevadesk',
+  description: 'Management software for Devalayas (Hindu temples) — donations, seva bookings, and events.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

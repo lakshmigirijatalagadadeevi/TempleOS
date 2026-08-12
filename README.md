@@ -1,6 +1,12 @@
-# TempleOS
+# Sevadesk
 
-> Simple operations for Hindu temples — donations, seva bookings, and events in one platform.
+> Simple operations for Devalayas — donations, seva bookings, and events in one platform.
+
+**Sevadesk** is open-source management software for Devalayas (Hindu temples). The name
+comes from *seva* — the offerings and services a temple performs — and the app is the desk
+where a temple runs them: publishing its sevas, taking bookings and donations online, and
+managing events from one dashboard. It is multi-tenant: a single deployment serves many
+temples, each with its own pages, admins, and Stripe account.
 
 Open source · Free to start · Built with Next.js, Prisma, Supabase, and Stripe.
 
@@ -11,8 +17,8 @@ Open source · Free to start · Built with Next.js, Prisma, Supabase, and Stripe
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-org/templeos
-cd templeos
+git clone https://github.com/lakshmigirijatalagadadeevi/sevadesk
+cd sevadesk
 npm install
 ```
 

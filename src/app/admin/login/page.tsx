@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-stone-50 flex items-center justify-center px-4">
       <div className="bg-white border border-stone-100 rounded-2xl p-8 w-full max-w-sm">
         <div className="mb-8">
-          <p className="text-xs font-medium text-brand-400 tracking-widest uppercase mb-2">TempleOS</p>
+          <p className="text-xs font-medium text-brand-400 tracking-widest uppercase mb-2">Sevadesk</p>
           <h1 className="text-xl font-medium text-stone-900">Admin sign in</h1>
           <p className="text-sm text-stone-400 mt-1">Sign in to manage your temple</p>
         </div>
